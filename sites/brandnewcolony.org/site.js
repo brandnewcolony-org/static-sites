@@ -13,7 +13,7 @@
   showTime();
 
   const canvas = document.querySelector("canvas");
-  const animateTerrain = initLandscape(canvas);
+  let animateTerrain;
   const work = document.querySelector("#work");
   const projects = work.querySelector(".projects");
   const logos = [...work.querySelectorAll(".logos button")];
@@ -64,7 +64,7 @@
   }
 
   function updateMotion() {
-    animateTerrain(playing && terrainVisible && !document.hidden);
+    animateTerrain?.(playing && terrainVisible && !document.hidden);
     motion.title = playing ? "Pause motion" : "Play motion";
     motion.querySelector("span").textContent = motion.title;
     motion.querySelector("path").setAttribute("d", playing ? "M1 0h3v12H1zm7 0h3v12H8z" : "M2 0l10 6-10 6z");
@@ -126,4 +126,11 @@
   }, { threshold: [0, readable] });
   visibility.observe(canvas);
   visibility.observe(projects);
+
+  // The carousel works even if the separate landscape script is slow or unavailable.
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof initLandscape !== "function") return;
+    animateTerrain = initLandscape(canvas);
+    updateMotion();
+  });
 })();

@@ -157,7 +157,8 @@ section {
   margin: clamp(2.5rem, 4vw, 7rem) 8% 1vw;
   scroll-margin-block-end: 1.5rem;
 }
-.projects.carousel article { grid-area: 1 / 1; }
+.starting .projects article, .projects.carousel article { grid-area: 1 / 1; }
+.starting .projects:not(.carousel) article:not(:first-child),
 .projects [aria-hidden="true"] { visibility: hidden; }
 article {
   display: grid;
@@ -268,7 +269,7 @@ footer p { margin-right: auto; }
   .logos { grid-row: 2; margin-top: 1.2rem; }
   .projects { margin-inline: 0; }
   #about h2 { padding: 0; margin-bottom: 1.55rem; }
-  #work { padding-top: 1rem; padding-bottom: 2.5rem; }
+  #work { grid-template-rows: minmax(44px, auto); padding-top: 1rem; padding-bottom: 2.5rem; }
 }
 @media (max-width: 620px) {
   :root { --margin: 5.5vw; --space: 2.65rem; }
