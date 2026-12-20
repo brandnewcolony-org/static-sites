@@ -5,7 +5,6 @@
 
   const button = document.querySelector("#motion");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const dark = matchMedia("(prefers-color-scheme: dark)");
   const { sin, cos, exp, PI, min, max, floor, ceil, sqrt } = Math;
   const hill = n => exp(-n * n);
 
@@ -37,7 +36,7 @@
     const size = max(.54 * scale, w / 1570);
     const rows = Math.round(50 + 45 * min(1, w / height / 2.6));
     const drift = .04 * sin(phase);
-    pixels.data.fill(dark.matches ? 204 : 10);
+    pixels.data.fill(10);
     for (let i = 3; i < pixels.data.length; i += 4) pixels.data[i] = 0;
     horizon.fill(h);
 
@@ -127,7 +126,6 @@
   button.hidden = false;
   resize();
   new ResizeObserver(resize).observe(canvas);
-  dark.addEventListener("change", resize);
   button.addEventListener("click", () => setMotion(!playing));
   reduced.addEventListener("change", () => setMotion(!reduced.matches));
   setMotion(!reduced.matches);
