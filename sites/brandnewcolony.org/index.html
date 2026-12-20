@@ -6,7 +6,7 @@
   <title>BRANDNEWCOLONY</title>
   <meta name="description" content="Alex Thorley’s independent technology consultancy in Liverpool, UK. Platform engineering, cloud infrastructure and applied AI.">
   <meta name="color-scheme" content="only light">
-  <meta name="theme-color" content="#dfdfdc">
+  <meta name="theme-color" content="#ebe8e0">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
@@ -18,18 +18,18 @@
   <meta property="og:image" content="https://brandnewcolony.org/preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Brand New Colony above a grey sun and mountain ridges drawn in charcoal dots.">
+  <meta property="og:image:alt" content="Brand New Colony above a golden sun and mountain ridges drawn in charcoal dots.">
   <meta name="twitter:card" content="summary_large_image">
   <style>
     * { box-sizing: border-box; margin: 0; }
     :root {
-      --paper: #dfdfdc;
+      --paper: #ebe8e0;
       --ink: #232323;
-      --accent: #994940;
-      --sun: #727271;
-      --haze: #bcbcb8;
-      --rule: #aeaeaa;
-      --secondary: #555552;
+      --accent: #d1422e;
+      --sun: #f9c354;
+      --haze: #e46b4b;
+      --rule: #bdb9af;
+      --secondary: #595751;
       --margin: 4.5vw;
     }
     body {
@@ -69,8 +69,17 @@
     main { flex: 1; display: flex; flex-direction: column; }
     h1 { margin-inline: var(--margin); }
     img { display: block; width: 100%; height: auto; }
-    .landscape { position: relative; flex: 1; min-height: 17vw; }
-    canvas { position: absolute; width: 100%; height: 100%; }
+    .landscape {
+      position: relative;
+      flex: 1;
+      min-height: 17vw;
+    }
+    canvas {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse 27% 45% at 73.2% 45%, rgb(252 176 84 / 23%), transparent);
+    }
     .intro { padding-block: min(2.4vw, 3vh) min(4vw, 6vh); gap: 2rem; }
     .intro p {
       font-size: clamp(1.5rem, 3.65vw, 6rem);
