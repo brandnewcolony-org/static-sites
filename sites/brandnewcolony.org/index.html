@@ -1,135 +1,218 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Brand New Colony</title>
-  <meta name="description" content="Brand New Colony. More here soon.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brand New Colony — Alex Thorley</title>
+  <meta name="description" content="Alex Thorley’s independent technology consultancy in Liverpool, UK. Platform engineering, cloud infrastructure and applied AI.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f5f2ec" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'><g fill='%2316181d'><circle r='12'/><circle cx='-14.5' cy='-25.1' r='12'/><circle cx='-29' r='12'/><circle cx='-14.5' cy='25.1' r='12'/><circle cx='14.5' cy='25.1' r='12'/><circle cx='29' r='12'/></g><circle cx='14.5' cy='-25.1' r='12' fill='%23e4572e'/></svg>">
-  <meta property="og:title" content="Brand New Colony">
-  <meta property="og:description" content="More here soon.">
+  <meta name="theme-color" content="#f8f8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#891b1a" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><circle fill='%23fe0000' cx='40' cy='40' r='40'/><path fill='white' d='M27 14H37L45 46V14H53V66H44L34 28V66H27Z'/></svg>">
+  <link rel="canonical" href="https://brandnewcolony.org/">
+  <meta property="og:title" content="Brand New Colony — Alex Thorley">
+  <meta property="og:description" content="Independent consultancy in platform engineering, cloud infrastructure and applied AI.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://brandnewcolony.org/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://brandnewcolony.org/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Brand New Colony above a red sun and rolling hills of black dots.">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
+    * { box-sizing: border-box; margin: 0; }
     :root {
-      --bg: #f5f2ec;
-      --fg: #16181d;
-      --muted: #6a6d74;
-      --rule: #dcd7cd;
-      --new: #e4572e;
+      --paper: #f8f8f5;
+      --ink: #0a0a0a;
+      --accent: #fe0000;
+      --rule: #c6c6bf;
+      --secondary: #5d5d55;
+      --margin: 4.5vw;
     }
-
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #111318;
-        --fg: #f2efe9;
-        --muted: #9a9da5;
-        --rule: #2a2d35;
-        --new: #ff7a4d;
+        --paper: #891b1a;
+        --ink: #fff;
+        --accent: #36c2c0;
+        --rule: #b66362;
+        --secondary: #ffdfda;
       }
     }
-
-    html { -webkit-text-size-adjust: 100%; }
-
     body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       min-height: 100vh;
       min-height: 100svh;
       display: flex;
       flex-direction: column;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-
-    main {
-      flex: 1;
+    header, .intro, footer {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: clamp(1.5rem, 4vh, 2.5rem);
-      padding: 3rem 1.5rem;
-      text-align: center;
+      justify-content: space-between;
+      margin-inline: var(--margin);
     }
-
-    .mark {
-      width: clamp(4.5rem, 14vw, 7rem);
-      height: auto;
-      fill: var(--fg);
-    }
-
-    .mark .new { fill: var(--new); }
-
-    h1 {
-      font-size: clamp(2.25rem, 9vw, 5.5rem);
-      font-weight: 800;
-      line-height: 0.98;
-      letter-spacing: -0.045em;
-      text-wrap: balance;
-    }
-
-    .soon {
-      color: var(--muted);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
+    header, footer {
+      font: 500 clamp(.75rem, .9vw, 1rem)/1.4 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
       text-transform: uppercase;
+      letter-spacing: .045em;
     }
-
+    header { padding-block: clamp(1.75rem, 4.8vh, 4rem) clamp(2rem, 5vh, 4rem); }
+    header p, a, button { display: inline-flex; align-items: center; }
+    .name::before {
+      content: "";
+      width: .8em;
+      height: .8em;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: .9em;
+    }
+    .slash { margin-inline: 1.2em; color: var(--secondary); }
+    .location svg { width: 1.4em; margin-right: .7em; }
+    time { margin-left: 1.6em; }
+    main { flex: 1; display: flex; flex-direction: column; }
+    h1 { margin-inline: var(--margin); }
+    img { display: block; width: 100%; height: auto; }
+    .landscape { position: relative; flex: 1; min-height: 17vw; }
+    canvas { position: absolute; width: 100%; height: 100%; }
+    .intro { padding-block: min(2.4vw, 3vh) min(4vw, 6vh); gap: 2rem; }
+    .intro p {
+      font-size: clamp(1.5rem, 3.65vw, 6rem);
+      line-height: 1.04;
+      letter-spacing: -.052em;
+      font-weight: 500;
+    }
+    .stop { color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 2.3vw; }
+    a, button { color: inherit; }
+    a {
+      gap: .6em;
+      text-decoration: none;
+      font-size: clamp(1rem, 1.27vw, 2.2rem);
+      letter-spacing: -.025em;
+      min-height: 44px;
+    }
+    a svg { width: 1.1em; }
+    .contact {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 1.05em 1.55em;
+      border-radius: 4em;
+      gap: 1em;
+    }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
     footer {
-      padding: 1.25rem 1.5rem 1.5rem;
       border-top: 1px solid var(--rule);
-      color: var(--muted);
-      font-size: 0.8125rem;
-      text-align: center;
+      padding-block: clamp(.6rem, 1.7vh, 2rem);
+      font-size: clamp(.6875rem, .83vw, 1rem);
+      color: var(--secondary);
     }
-
-    /* The colony gathers, and the new one arrives last. */
+    button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      font: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      gap: .75em;
+      padding: 0;
+      min-height: 44px;
+    }
+    [hidden] { display: none; }
+    button svg { width: 1em; fill: currentColor; }
+    @media (hover: hover) {
+      a:not(.contact):hover { text-decoration: underline; text-underline-offset: .3em; }
+      .contact:hover { background: var(--accent); color: #000; }
+      button:hover { color: var(--ink); }
+    }
     @media (prefers-reduced-motion: no-preference) {
-      .mark circle {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: settle 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
-      }
-      .mark circle:nth-child(2) { animation-delay: 0.06s; }
-      .mark circle:nth-child(3) { animation-delay: 0.12s; }
-      .mark circle:nth-child(4) { animation-delay: 0.18s; }
-      .mark circle:nth-child(5) { animation-delay: 0.24s; }
-      .mark circle:nth-child(6) { animation-delay: 0.30s; }
-      .mark .new { animation-delay: 0.75s; }
-      h1, .soon { animation: rise 0.6s ease-out 0.2s backwards; }
-      .soon { animation-delay: 0.35s; }
-
-      @keyframes settle {
-        from { opacity: 0; transform: scale(0.2); }
-      }
-      @keyframes rise {
-        from { opacity: 0; transform: translateY(0.4rem); }
-      }
+      a, button { transition: color .2s, background .2s; }
+      a svg { transition: transform .2s; }
+      a:hover svg { transform: translate(.12em,-.12em); }
+    }
+    @media (max-width: 850px) {
+      time { display: none; }
+    }
+    @media (max-width: 850px) and (max-aspect-ratio: 4/3), (max-width: 620px) {
+      .intro { flex-direction: column; align-items: start; padding-block: 2.3rem; gap: 1.7rem; }
+      .intro p { font-size: 6.2vw; }
+      nav { gap: 1rem clamp(1rem, 6vw, 2rem); }
+      .landscape { min-height: 40vw; }
+    }
+    @media (max-width: 620px) {
+      :root { --margin: 5.5vw; }
+      header, footer { font-size: clamp(.65rem, 2.85vw, .75rem); letter-spacing: .025em; }
+      .location { display: none; }
+      .name { width: 100%; }
+      .slash { margin-left: auto; font-size: 0; }
+      .intro p { font-size: 7.2vw; }
+      .landscape { min-height: 55vw; }
+    }
+    @media (min-width: 621px) and (min-aspect-ratio: 19/10), (min-width: 621px) and (max-height: 500px) {
+      header { padding-block: clamp(.75rem, 2.8vh, 2rem); }
+      .landscape { min-height: max(7.5rem, min(17vw, 29vh)); }
+      .intro { padding-block: 2.5vh 4vh; }
+      footer { padding-block: max(0px, 2vh - 8px); }
+    }
+    @media (max-width: 350px) {
+      .contact { padding-inline: 1.1em; }
     }
   </style>
+  <noscript>
+    <style>
+      .landscape { background: radial-gradient(circle closest-side, var(--accent) 48%, transparent 48.5%); }
+    </style>
+  </noscript>
 </head>
 <body>
+  <header>
+    <p class="name">Alex Thorley <span class="slash" aria-hidden="true">/</span> Independent consultant</p>
+    <p class="location">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
+      </svg>
+      Liverpool, UK
+      <time hidden></time>
+    </p>
+  </header>
   <main>
-    <svg class="mark" viewBox="-50 -50 100 100" aria-hidden="true">
-      <circle r="12"/>
-      <circle cx="-14.5" cy="-25.1" r="12"/>
-      <circle cx="-29" r="12"/>
-      <circle cx="-14.5" cy="25.1" r="12"/>
-      <circle cx="14.5" cy="25.1" r="12"/>
-      <circle cx="29" r="12"/>
-      <circle class="new" cx="14.5" cy="-25.1" r="12"/>
-    </svg>
-    <h1>Brand New Colony</h1>
-    <p class="soon">More here soon</p>
+    <h1><img src="wordmark.svg" width="2119" height="242" alt="Brand New Colony"></h1>
+    <div class="landscape" aria-hidden="true"><canvas></canvas></div>
+    <div class="intro">
+      <p>Platform engineering, cloud<br>infrastructure and applied AI<span class="stop">.</span></p>
+      <nav aria-label="Contact Alex Thorley">
+        <a class="contact" href="mailto:alex@brandnewcolony.org" title="alex@brandnewcolony.org">Get in touch
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/alex-thorley-uk/">LinkedIn
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg>
+        </a>
+      </nav>
+    </div>
   </main>
-  <footer>&copy; 2026 Brandnewcolony Ltd</footer>
+  <footer>
+    <p>&copy; 2026 Brandnewcolony Ltd</p>
+    <button id="motion" type="button" hidden>
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path/></svg>
+      <span>Pause motion</span>
+    </button>
+  </footer>
+  <script>
+    const clock = document.querySelector("time");
+    const london = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", timeZoneName: "short"
+    });
+    function showTime() {
+      const now = new Date();
+      clock.hidden = false;
+      clock.dateTime = now.toISOString();
+      clock.textContent = london.format(now);
+      setTimeout(showTime, 60000 - now.getTime() % 60000);
+    }
+    showTime();
+  </script>
+  <script src="landscape.js"></script>
 </body>
 </html>

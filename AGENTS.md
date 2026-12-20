@@ -8,7 +8,7 @@ Multi-site monorepo for BNC static websites, deployed to Cloudflare Pages via Gi
 sites/
   uncommonthings.co.uk/     # Live site
   lesleytaker.co.uk/        # Placeholder site
-  brandnewcolony.org/       # Placeholder page (one file, nothing loaded from elsewhere)
+  brandnewcolony.org/       # Consultancy page with local SVG, animation and link preview
   placeholder.example.com/  # Scaffold template
 infra/
   terragrunt.hcl             # Root Terragrunt config
