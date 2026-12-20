@@ -8,6 +8,7 @@ Multi-site monorepo for BNC static websites, deployed to Cloudflare Pages via Gi
 sites/
   uncommonthings.co.uk/     # Live site
   lesleytaker.co.uk/        # Placeholder site
+  brandnewcolony.org/       # Placeholder page (one file, nothing loaded from elsewhere)
   placeholder.example.com/  # Scaffold template
 infra/
   terragrunt.hcl             # Root Terragrunt config
@@ -36,6 +37,9 @@ AGENTS.md
 The Terragrunt module handles: Cloudflare Pages project, custom domain
 registration, and DNS CNAME records (root + www).
 
+The token for `terragrunt` needs Pages:Edit on the account and DNS:Edit on
+the zone of **every** site under `sites`, since a plan reads them all.
+
 Required env vars for `terragrunt` commands:
 ```bash
 export CLOUDFLARE_API_TOKEN="..."
@@ -47,7 +51,7 @@ export GOOGLE_OAUTH_ACCESS_TOKEN=$(gcloud auth print-access-token)   # for GCS s
 Automatic on merge to `main`. The workflow detects which `sites/*/` directories changed and deploys only those to their Cloudflare Pages projects via `wrangler pages deploy`.
 
 GitHub Actions secrets required:
-- `CLOUDFLARE_API_TOKEN` — Cloudflare API token with Pages:Edit and DNS:Edit
+- `CLOUDFLARE_API_TOKEN` — Cloudflare API token with Pages:Edit, which is all the workflow uses
 - `CLOUDFLARE_ACCOUNT_ID` — Cloudflare account ID
 
 Manual deploy for a single site:
@@ -68,6 +72,11 @@ All sites are hosted on **Cloudflare Pages** (free tier):
 |--------|--------------|-----------|
 | uncommonthings.co.uk | uncommonthings-co-uk | uncommonthings-co-uk.pages.dev |
 | lesleytaker.co.uk | lesleytaker-co-uk | lesleytaker-co-uk.pages.dev |
+| brandnewcolony.org | brandnewcolony-org | brandnewcolony-org.pages.dev |
+
+`brandnewcolony.org` shares its zone with other things (mail, and
+`rsvp.brandnewcolony.org`, which is a tunnel to another deployment): this repo
+owns only the root and `www` records there.
 
 ## Infrastructure as Code
 
@@ -76,6 +85,11 @@ State is stored in `gs://brandnewcolony-production-terraform-state/gcp/prod/stat
 
 The Terraform module at `infra/modules/static-sites/` uses a `sites` map
 variable to create per-site resources via `for_each`.
+
+`brandnewcolony.org` (added 20 December 2026) is not in that state yet: it was
+made with the same module from a local state, and the `generate "imports"`
+block in `infra/gcp/prod/static-sites/terragrunt.hcl` adopts it on the next
+`terragrunt apply`. Remove the block after that apply.
 
 Provider: `cloudflare/cloudflare ~> 4.0`
 

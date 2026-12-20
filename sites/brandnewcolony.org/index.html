@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand New Colony</title>
+  <meta name="description" content="Brand New Colony. More here soon.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f2ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'><g fill='%2316181d'><circle r='12'/><circle cx='-14.5' cy='-25.1' r='12'/><circle cx='-29' r='12'/><circle cx='-14.5' cy='25.1' r='12'/><circle cx='14.5' cy='25.1' r='12'/><circle cx='29' r='12'/></g><circle cx='14.5' cy='-25.1' r='12' fill='%23e4572e'/></svg>">
+  <meta property="og:title" content="Brand New Colony">
+  <meta property="og:description" content="More here soon.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://brandnewcolony.org/">
+  <meta name="twitter:card" content="summary">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #f5f2ec;
+      --fg: #16181d;
+      --muted: #6a6d74;
+      --rule: #dcd7cd;
+      --new: #e4572e;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111318;
+        --fg: #f2efe9;
+        --muted: #9a9da5;
+        --rule: #2a2d35;
+        --new: #ff7a4d;
+      }
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(1.5rem, 4vh, 2.5rem);
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    .mark {
+      width: clamp(4.5rem, 14vw, 7rem);
+      height: auto;
+      fill: var(--fg);
+    }
+
+    .mark .new { fill: var(--new); }
+
+    h1 {
+      font-size: clamp(2.25rem, 9vw, 5.5rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    .soon {
+      color: var(--muted);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    footer {
+      padding: 1.25rem 1.5rem 1.5rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.8125rem;
+      text-align: center;
+    }
+
+    /* The colony gathers, and the new one arrives last. */
+    @media (prefers-reduced-motion: no-preference) {
+      .mark circle {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: settle 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+      }
+      .mark circle:nth-child(2) { animation-delay: 0.06s; }
+      .mark circle:nth-child(3) { animation-delay: 0.12s; }
+      .mark circle:nth-child(4) { animation-delay: 0.18s; }
+      .mark circle:nth-child(5) { animation-delay: 0.24s; }
+      .mark circle:nth-child(6) { animation-delay: 0.30s; }
+      .mark .new { animation-delay: 0.75s; }
+      h1, .soon { animation: rise 0.6s ease-out 0.2s backwards; }
+      .soon { animation-delay: 0.35s; }
+
+      @keyframes settle {
+        from { opacity: 0; transform: scale(0.2); }
+      }
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(0.4rem); }
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="mark" viewBox="-50 -50 100 100" aria-hidden="true">
+      <circle r="12"/>
+      <circle cx="-14.5" cy="-25.1" r="12"/>
+      <circle cx="-29" r="12"/>
+      <circle cx="-14.5" cy="25.1" r="12"/>
+      <circle cx="14.5" cy="25.1" r="12"/>
+      <circle cx="29" r="12"/>
+      <circle class="new" cx="14.5" cy="-25.1" r="12"/>
+    </svg>
+    <h1>Brand New Colony</h1>
+    <p class="soon">More here soon</p>
+  </main>
+  <footer>&copy; 2026 Brandnewcolony Ltd</footer>
+</body>
+</html>

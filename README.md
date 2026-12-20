@@ -6,6 +6,7 @@ Monorepo for Brand New Colony's static websites, hosted on [Cloudflare Pages](ht
 |------|-----|
 | Uncommon Things | [uncommonthings.co.uk](https://uncommonthings.co.uk) |
 | Lesley Taker | [lesleytaker.co.uk](https://lesleytaker.co.uk) |
+| Brand New Colony | [brandnewcolony.org](https://brandnewcolony.org) |
 
 ## How it works
 
@@ -15,6 +16,7 @@ Each site lives in its own directory under `sites/`. Push to `main` and GitHub A
 sites/
   uncommonthings.co.uk/   # HTML, CSS, JS, images
   lesleytaker.co.uk/       # HTML, CSS, JS, images
+  brandnewcolony.org/      # One page
 ```
 
 No build step, no frameworks — just static files served on Cloudflare's global CDN with free SSL.

@@ -10,6 +10,7 @@ env:
   SITE_MAP: |
     uncommonthings.co.uk=uncommonthings-co-uk
     lesleytaker.co.uk=lesleytaker-co-uk
+    brandnewcolony.org=brandnewcolony-org
 
 jobs:
   deploy:
