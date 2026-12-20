@@ -37,7 +37,7 @@
     const size = max(.54 * scale, w / 1570);
     const rows = Math.round(50 + 45 * min(1, w / height / 2.6));
     const drift = .04 * sin(phase);
-    pixels.data.fill(dark.matches ? 255 : 10);
+    pixels.data.fill(dark.matches ? 204 : 10);
     for (let i = 3; i < pixels.data.length; i += 4) pixels.data[i] = 0;
     horizon.fill(h);
 
