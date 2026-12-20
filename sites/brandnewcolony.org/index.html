@@ -6,7 +6,7 @@
   <title>BRANDNEWCOLONY</title>
   <meta name="description" content="Alex Thorley’s independent technology consultancy in Liverpool, UK. Platform engineering, cloud infrastructure and applied AI.">
   <meta name="color-scheme" content="only light">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#dfdfdc">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
@@ -18,16 +18,18 @@
   <meta property="og:image" content="https://brandnewcolony.org/preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Brand New Colony above a red sun and rolling hills of black dots.">
+  <meta property="og:image:alt" content="Brand New Colony above a grey sun and mountain ridges drawn in charcoal dots.">
   <meta name="twitter:card" content="summary_large_image">
   <style>
     * { box-sizing: border-box; margin: 0; }
     :root {
-      --paper: #fff;
-      --ink: #0a0a0a;
-      --accent: #ed1c20;
-      --rule: #c6c6bf;
-      --secondary: #5d5d55;
+      --paper: #dfdfdc;
+      --ink: #232323;
+      --accent: #994940;
+      --sun: #727271;
+      --haze: #bcbcb8;
+      --rule: #aeaeaa;
+      --secondary: #555552;
       --margin: 4.5vw;
     }
     body {
@@ -116,7 +118,7 @@
     button svg { width: 1em; fill: currentColor; }
     @media (hover: hover) {
       a:not(.contact):hover { text-decoration: underline; text-underline-offset: .3em; }
-      .contact:hover { background: var(--accent); color: #000; }
+      .contact:hover { background: var(--accent); color: #fff; }
       button:hover { color: var(--ink); }
     }
     @media (prefers-reduced-motion: no-preference) {
@@ -154,7 +156,14 @@
   </style>
   <noscript>
     <style>
-      .landscape { background: radial-gradient(circle closest-side, var(--accent) 48%, transparent 48.5%); }
+      .landscape { display: grid; place-items: center; }
+      .landscape::before {
+        content: "";
+        width: min(30vw, 20vh);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: linear-gradient(var(--sun), var(--haze));
+      }
     </style>
   </noscript>
 </head>
