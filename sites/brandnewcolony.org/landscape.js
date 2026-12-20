@@ -1,17 +1,14 @@
-(() => {
-  const canvas = document.querySelector("canvas");
+function initLandscape(canvas) {
   const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+  if (!ctx) return () => {};
 
-  const button = document.querySelector("#motion");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const { sin, cos, exp, PI, min, max, floor, ceil, sqrt } = Math;
   const ridge = n => max(0, 1 - sqrt(n * n + .001));
   const hill = n => exp(-n * n);
 
   let w, h, height, scale, sun, pixels, horizon;
   let phase = 1.65;
-  let playing, frame, lastTime;
+  let frame, lastTime;
 
   // Draw into one alpha mask per frame. Soften the outer pixel of each dot.
   function dot(x, y, radius) {
@@ -120,21 +117,13 @@
     frame = requestAnimationFrame(animate);
   }
 
-  function setMotion(enabled) {
-    playing = enabled;
+  resize();
+  new ResizeObserver(resize).observe(canvas);
+  return function setMotion(enabled) {
     cancelAnimationFrame(frame);
-    button.querySelector("span").textContent = playing ? "Pause motion" : "Play motion";
-    button.querySelector("path").setAttribute("d", playing ? "M1 0h3v12H1zm7 0h3v12H8z" : "M2 0l10 6-10 6z");
-    if (playing) {
+    if (enabled) {
       lastTime = performance.now();
       frame = requestAnimationFrame(animate);
     }
-  }
-
-  button.hidden = false;
-  resize();
-  new ResizeObserver(resize).observe(canvas);
-  button.addEventListener("click", () => setMotion(!playing));
-  reduced.addEventListener("change", () => setMotion(!reduced.matches));
-  setMotion(!reduced.matches);
-})();
+  };
+}
