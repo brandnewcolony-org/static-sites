@@ -46,4 +46,4 @@ DNS and hosting are managed as code via Terragrunt in `infra/`. See [AGENTS.md](
 
 Run `npx wrangler pages dev sites/brandnewcolony.org` to check the site locally. Try a nested missing URL to check the 404 page, and check the browser console after changing the inline script. The script's SHA-256 hash in `_headers` must match its exact contents, including whitespace.
 
-Cloudflare redirects `www.brandnewcolony.org` to the bare domain with a 301 that preserves the path and query string. Only this site sets `redirect_www`. The site deploys independently of this rule. Manage changes to the zone's Single Redirects ruleset in `infra/gcp/prod/static-sites/` with Dynamic URL Redirects Write for this zone.
+Cloudflare redirects `www.brandnewcolony.org` to the bare domain with a 301 that preserves the path and query string. Both hosts serve `/robots.txt` directly so Cloudflare can combine its crawler rules with the site's sitemap link. Only this site sets `redirect_www`. The site deploys independently of this rule. Manage changes to the zone's Single Redirects ruleset in `infra/gcp/prod/static-sites/` with Dynamic URL Redirects Write for this zone.

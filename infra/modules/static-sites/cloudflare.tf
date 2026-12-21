@@ -32,8 +32,9 @@ resource "cloudflare_ruleset" "redirect_www" {
   phase   = "http_request_dynamic_redirect"
 
   rules {
-    ref        = "redirect_www_to_apex"
-    expression = "http.host eq \"www.${each.value.domain}\""
+    ref = "redirect_www_to_apex"
+    # Managed robots.txt replaces a redirect with a 200 and drops the sitemap.
+    expression = "http.host eq \"www.${each.value.domain}\" and http.request.uri.path ne \"/robots.txt\""
     action     = "redirect"
     enabled    = true
     action_parameters {
