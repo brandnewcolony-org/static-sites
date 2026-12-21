@@ -13,5 +13,6 @@ variable "sites" {
     domain             = string
     cloudflare_zone_id = string
     pages_project_name = optional(string) # Override Pages project name (default: domain with dots replaced by hyphens)
+    redirect_www       = optional(bool, false)
   }))
 }

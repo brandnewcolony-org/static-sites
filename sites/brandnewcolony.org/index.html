@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BRANDNEWCOLONY</title>
-  <meta name="description" content="UK consultancy helping teams use coding agents, run open-weight AI models locally and evaluate AI workflows. We also work on developer experience, infrastructure, data and hardware.">
+  <title>AI and cloud infrastructure consultancy | BRANDNEWCOLONY</title>
+  <meta name="description" content="UK consultants helping software teams adopt AI coding agents, evaluate models, run them on their own hardware and manage cloud infrastructure.">
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#ebe8e0">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="canonical" href="https://brandnewcolony.org/">
-  <meta property="og:title" content="BRANDNEWCOLONY">
-  <meta property="og:description" content="From cloud-native AI and DevEx to award-winning particle physics research. An independent UK consultancy.">
+  <meta property="og:title" content="AI and cloud infrastructure consultancy | BRANDNEWCOLONY">
+  <meta property="og:description" content="UK consultants helping software teams adopt AI coding agents, evaluate models, run them on their own hardware and manage cloud infrastructure.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://brandnewcolony.org/">
   <meta property="og:image" content="https://brandnewcolony.org/preview.png">
@@ -25,27 +25,25 @@
     document.documentElement.classList.add("starting");
     document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("starting"));
   </script>
-  <link rel="stylesheet" href="site.css?v=13">
+  <link rel="stylesheet" href="site.css?v=14">
   <script defer src="site.js?v=6"></script>
   <script defer src="service-plots.js?v=1"></script>
   <script defer src="landscape.js?v=2"></script>
 </head>
 <body>
   <main>
-    <h1><img src="wordmark.svg" width="2119" height="242" alt="BRANDNEWCOLONY"></h1>
+    <div class="wordmark"><img src="wordmark.svg" width="2119" height="242" alt="BRANDNEWCOLONY"></div>
     <div class="landscape" aria-hidden="true">
       <canvas></canvas>
       <noscript><div class="sun"></div></noscript>
     </div>
     <div class="intro">
-      <p>From cloud-native AI and&nbsp;DevEx <br>to award-winning particle&nbsp;physics&nbsp;research<span class="stop">.</span></p>
+      <h1>We help software teams use AI&nbsp;coding agents, run models locally and manage cloud infrastructure<span class="stop">.</span></h1>
       <div class="actions">
-        <!--email_off-->
-        <a class="contact" href="mailto:hello&#64;brandnewcolony.org" title="hello&#64;brandnewcolony.org">Get in touch
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg>
+        <a class="contact" href="#contact">Get in touch
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 1v17M3 11l7 7 7-7"/></svg>
         </a>
-        <!--/email_off-->
-        <a href="#about">Who we are
+        <a href="#services">Our services
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 1v17M3 11l7 7 7-7"/></svg>
         </a>
       </div>
@@ -69,28 +67,28 @@
       </div>
       <div class="projects">
         <article id="numan">
-          <img src="clients/cloud-migration.webp" width="1200" height="800" alt="">
+          <picture><img src="clients/cloud-migration.webp" loading="lazy" width="1200" height="800" alt=""></picture>
           <div>
             <h3><span class="mono">Numan</span> Engineering for digital health<span class="stop">.</span></h3>
             <p>We supported Numan’s migration from Heroku to Google Cloud (GCP) and helped improve their platform and observability. We also worked with their engineers on the early adoption of AI harnesses for local development, bringing Claude Code and Cursor into everyday use.</p>
           </div>
         </article>
         <article id="imagineear">
-          <img src="clients/museum-guides.webp" width="1200" height="800" alt="">
+          <picture><img src="clients/museum-guides.webp" loading="lazy" width="1200" height="800" alt=""></picture>
           <div>
             <h3><span class="mono">Imagineear</span> Museum audio guides<span class="stop">.</span></h3>
             <p>We supported the cloud infrastructure, analytics and firmware for Imagineear’s multimedia audio players. We also advised their engineers on AI-assisted development and helped them put it into practice.</p>
           </div>
         </article>
         <article id="onaji">
-          <img src="clients/visual-search.webp" width="1200" height="800" alt="">
+          <picture><img src="clients/visual-search.webp" loading="lazy" width="1200" height="800" alt=""></picture>
           <div>
             <h3><span class="mono">Onaji</span> Search by image<span class="stop">.</span></h3>
             <p>We deployed and maintained the machine learning infrastructure behind Onaji’s visual search models. We also helped the team process large volumes of blockchain data in real time.</p>
           </div>
         </article>
         <article id="otocast">
-          <img src="clients/audio-tours.webp" width="1200" height="800" alt="">
+          <picture><img src="clients/audio-tours.webp" loading="lazy" width="1200" height="800" alt=""></picture>
           <div>
             <h3><span class="mono">Otocast</span> Self-guided audio tours<span class="stop">.</span></h3>
             <p>We’ve advised Otocast on the cloud architecture behind their audio tours and how to manage it with infrastructure as code.</p>
@@ -169,12 +167,7 @@
           <li>
             <a class="profile" href="https://www.linkedin.com/in/alex-thorley-uk/">
               <div class="portrait" aria-hidden="true">
-                <svg viewBox="3 -14 288 288">
-                  <clipPath id="alex">
-                    <path d="M39 62L48 63L50 51L57 46L56 43L65 41L76 31L79 27L89 21L97 12L117 6L142 2L159 4L177 17L190 24L202 42L210 61L215 88Q229 83 231 122Q232 140 221 140L236 164L245 165L253 168L288 157V288H178L188 262L163 234Q146 234 130 227Q95 206 82 153Q69 154 52 125L70 114L57 94L51 81L51 68Z"/>
-                  </clipPath>
-                  <image class="backlit" href="team/alex-thorley.jpeg" width="288" height="288" clip-path="url(#alex)"/>
-                </svg>
+                <img src="team/c2bfefc378c69623ed13.png" width="320" height="320" loading="lazy" alt="">
               </div>
               <h4>Alex Thorley</h4>
               <span class="mono">Founder <span class="network">LinkedIn <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></span></span>
@@ -184,12 +177,7 @@
           <li>
             <a class="profile" href="https://www.linkedin.com/in/carloschavezbarajas/">
               <div class="portrait" aria-hidden="true">
-                <svg viewBox="0 46 607 607">
-                  <clipPath id="carlos">
-                    <path d="M0 505Q45 507 104 477L154 454L167 436L164 409Q135 404 136 354Q119 317 140 280L137 245L144 214L142 191L154 175Q159 144 190 124L215 110L264 95L302 88Q332 89 389 126L414 145L433 169L462 192L478 249L475 291L463 302L450 339L452 418Q462 425 469 444L537 479L570 489V735H0Z"/>
-                  </clipPath>
-                  <image href="team/carlos-and-matt.webp" width="1279" height="797" clip-path="url(#carlos)"/>
-                </svg>
+                <img src="team/e83ad3e81dab6055f645.png" width="320" height="320" loading="lazy" alt="">
               </div>
               <h4>Dr Carlos Chavez</h4>
               <span class="mono">Consultant <span class="network">LinkedIn <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></span></span>
@@ -199,12 +187,7 @@
           <li>
             <a class="profile" href="https://www.linkedin.com/in/matthew-murdoch-488150159/">
               <div class="portrait" aria-hidden="true">
-                <svg viewBox="-3 -15 234 234">
-                  <clipPath id="matthew">
-                    <path d="M0 125Q12 108 36 108L50 106Q39 66 55 80L58 49Q65 3 109 1Q166 -4 170 46L179 69L177 77L174 78L177 103Q184 121 177 144Q170 170 156 181L154 190Q186 198 191 219H0Z"/>
-                  </clipPath>
-                  <image class="backlit" href="team/matthew-murdoch.png" width="237" height="219" clip-path="url(#matthew)"/>
-                </svg>
+                <img src="team/89096601d69d41f9d7e9.png" width="320" height="320" loading="lazy" alt="">
               </div>
               <h4>Dr Matthew Murdoch</h4>
               <span class="mono">Consultant <span class="network">LinkedIn <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></span></span>
@@ -220,7 +203,6 @@
             <li class="liverpool"><img src="research/liverpool.svg" alt="University of Liverpool"></li>
             <li class="cern"><img src="research/cern.svg" alt="CERN"></li>
             <li class="utokyo"><img src="research/utokyo.svg" alt="The University of Tokyo"></li>
-            <!-- https://www.ipmu.jp/themes/custom/ipmu/assets/images/logo_ipmu.png -->
             <li class="kavli-ipmu"><img src="research/kavli-ipmu.png" alt="Kavli IPMU"></li>
             <li class="manchester"><img src="research/manchester.svg" alt="The University of Manchester"></li>
             <li class="slac"><img src="research/slac.svg" alt="SLAC National Accelerator Laboratory"></li>
@@ -235,14 +217,24 @@
       </div>
     </section>
   </main>
-  <footer class="mono">
-    <p>&copy; 2026 BRANDNEWCOLONY Ltd</p>
-    <!--email_off-->
-    <a href="mailto:hello&#64;brandnewcolony.org">hello&#64;brandnewcolony.org</a>
-    <!--/email_off-->
-    <a href="https://www.linkedin.com/company/brandnewcolony/" aria-label="BRANDNEWCOLONY on LinkedIn">LinkedIn
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg>
-    </a>
+  <footer id="contact">
+    <h2 class="mono">Get in touch</h2>
+    <div class="contact-links">
+      <!--email_off-->
+      <a href="mailto:hello&#64;brandnewcolony.org">hello&#64;brandnewcolony.org</a>
+      <!--/email_off-->
+      <a href="https://www.linkedin.com/in/alex-thorley-uk/">Alex on LinkedIn
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/company/brandnewcolony/">BRANDNEWCOLONY on LinkedIn
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg>
+      </a>
+    </div>
+    <div class="registration">
+      <p>&copy; 2026 BRANDNEWCOLONY LIMITED</p>
+      <p>Registered in England and Wales under company number 13494366.</p>
+      <p>Registered office at 71-75 Shelton Street, Covent Garden, London, England, WC2H&nbsp;9JQ.</p>
+    </div>
   </footer>
 </body>
 </html>

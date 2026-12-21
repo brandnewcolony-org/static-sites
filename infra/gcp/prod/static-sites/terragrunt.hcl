@@ -22,6 +22,7 @@ inputs = {
     brandnewcolony = {
       domain             = "brandnewcolony.org"
       cloudflare_zone_id = "d479f419bfd1ce79c2b2644eea776b68"
+      redirect_www       = true
     }
   }
 }
@@ -29,9 +30,9 @@ inputs = {
 # brandnewcolony.org was created on 20 December 2026 with this module, but from
 # a local state: the state bucket could not be reached that day. These blocks
 # bring its five resources into the real state on the next `terragrunt apply`,
-# which should then report "5 to import, 0 to add, 2 to change, 0 to destroy".
-# The two changes are its DNS records, and nothing changes at Cloudflare: the
-# provider only fills in `content` and `allow_overwrite` in its own state
+# which should then report "5 to import, 1 to add, 2 to change, 0 to destroy".
+# The addition is the www redirect.
+# The two DNS changes only fill in `content` and `allow_overwrite` in state
 # (tried against an empty state the same day). Delete this block once that
 # apply has run.
 generate "imports" {
