@@ -1,0 +1,3 @@
+# Pages can serve deleted files from its asset cache for a week. Send old
+# hyphenated photo URLs to a fresh path that always gets the site's 404.
+/team/:name-* /team/removed 302
