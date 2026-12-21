@@ -46,4 +46,4 @@ DNS and hosting are managed as code via Terragrunt in `infra/`. See [AGENTS.md](
 
 Run `npx wrangler pages dev sites/brandnewcolony.org` to check the site locally. Try a nested missing URL to check the 404 page, and check the browser console after changing the inline script. The script's SHA-256 hash in `_headers` must match its exact contents, including whitespace.
 
-The Pages deployment publishes the files. The `www` redirect takes effect separately on `terragrunt apply` in `infra/gcp/prod/static-sites/`. Only this site sets `redirect_www`. The Terraform token also needs Dynamic URL Redirects Write for this zone. Before the first apply, check for an existing Single Redirects ruleset. If one exists, include its rules in the configuration and import it first, since Cloudflare uses one ruleset for the whole zone in this phase.
+Cloudflare redirects `www.brandnewcolony.org` to the bare domain with a 301 that preserves the path and query string. Only this site sets `redirect_www`. The site deploys independently of this rule. Manage changes to the zone's Single Redirects ruleset in `infra/gcp/prod/static-sites/` with Dynamic URL Redirects Write for this zone.

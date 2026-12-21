@@ -27,11 +27,9 @@ inputs = {
   }
 }
 
-# brandnewcolony.org was created on 20 December 2026 with this module, but from
-# a local state: the state bucket could not be reached that day. These blocks
-# bring its five resources into the real state on the next `terragrunt apply`,
-# which should then report "5 to import, 1 to add, 2 to change, 0 to destroy".
-# The addition is the www redirect.
+# brandnewcolony.org and its www redirect were applied from local state on
+# 20 and 21 December 2026 while the state bucket was unavailable. These blocks
+# bring the six existing resources into shared state on the next `terragrunt apply`.
 # The two DNS changes only fill in `content` and `allow_overwrite` in state
 # (tried against an empty state the same day). Delete this block once that
 # apply has run.
@@ -62,6 +60,11 @@ import {
 import {
   to = cloudflare_record.cname_www["brandnewcolony"]
   id = "d479f419bfd1ce79c2b2644eea776b68/711bf1ba0b1ca96bc7b4587fdcbc989c"
+}
+
+import {
+  to = cloudflare_ruleset.redirect_www["brandnewcolony"]
+  id = "zone/d479f419bfd1ce79c2b2644eea776b68/72749490eeec4294892f507ca8a6a734"
 }
 EOF
 }

@@ -1,7 +1,7 @@
 # The script hash covers the inline layout setup in index.html.
 /*
   Strict-Transport-Security: max-age=31536000
-  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-BWqUvDB25CYOm27xcZ0qrYQyst6WL30OHwaCpBxoBIU='; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-BWqUvDB25CYOm27xcZ0qrYQyst6WL30OHwaCpBxoBIU='; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 /team/*
   X-Robots-Tag: noindex
