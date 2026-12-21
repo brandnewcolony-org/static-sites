@@ -3,11 +3,16 @@
   let animateTerrain;
   const work = document.querySelector("#work");
   const projects = work.querySelector(".projects");
-  const logos = [...work.querySelectorAll(".logos button")];
+  const logoGroup = work.querySelector(".logos");
+  const logos = [...logoGroup.querySelectorAll("button")];
   const slides = logos.map(logo => document.getElementById(logo.getAttribute("aria-controls")));
   // Allow extra reading time for longer client descriptions.
   const durations = slides.map(slide => Math.max(8500, 1000 + 350 * slide.textContent.trim().split(/\s+/).length));
   const motion = document.querySelector("#motion");
+  // Use the ring as the slide timer so the two always pause and resume together.
+  const countdown = motion.querySelector(".progress").animate({ strokeDashoffset: [100, 0] }, durations[0]);
+  countdown.onfinish = () => select(current + 1);
+  const hover = matchMedia("(hover: hover)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const research = document.querySelector(".institutions");
   const researchMotion = document.querySelector("#research-motion");
@@ -29,7 +34,6 @@
 
   let playing = !reduced.matches;
   let current = 0;
-  let timer;
   let terrainVisible = true;
   let workVisible = false;
 
@@ -37,6 +41,8 @@
   function select(index, reveal = false) {
     const direction = Math.sign(index - current);
     current = (index + slides.length) % slides.length;
+    countdown.currentTime = 0;
+    countdown.effect.updateTiming({ duration: durations[current] });
     slides.forEach((slide, i) => {
       logos[i].setAttribute("aria-pressed", i === current);
       slide.setAttribute("aria-hidden", i !== current);
@@ -47,7 +53,7 @@
       if (rect.bottom > innerHeight && rect.height < innerHeight) {
         projects.scrollIntoView({ block: "nearest" });
       }
-      rotate();
+      updateCountdown();
     }
     if (direction && playing && !reduced.matches) {
       slides[current].animate([
@@ -57,37 +63,37 @@
     }
   }
 
-  function rotate() {
-    clearTimeout(timer);
-    const reading = work.matches(":focus-within, :hover") && !motion.matches(":focus, :hover");
+  function updateCountdown() {
+    const reading = (hover.matches && projects.matches(":hover")) || logoGroup.querySelector(":focus-visible");
     const canRotate = playing && workVisible && !document.hidden && !reading;
     projects.setAttribute("aria-live", canRotate ? "off" : "polite");
-    if (canRotate) timer = setTimeout(() => {
-      select(current + 1);
-      rotate();
-    }, durations[current]);
+    if (canRotate) countdown.play();
+    else countdown.pause();
   }
 
   function updateMotion() {
     animateTerrain?.(playing && terrainVisible && !document.hidden);
     research.classList.toggle("running", playing && researchVisible && !document.hidden);
+    motion.classList.toggle("paused", !playing);
     for (const button of [motion, researchMotion]) {
-      button.title = playing ? "Pause motion" : "Play motion";
+      const target = button === motion ? "client carousel and page animations" : "motion";
+      button.title = (playing ? "Pause " : "Play ") + target;
       button.querySelector("span").textContent = button.title;
       button.querySelector("path").setAttribute("d", playing ? "M1 0h3v12H1zm7 0h3v12H8z" : "M2 0l10 6-10 6z");
     }
-    rotate();
+    updateCountdown();
   }
 
   logos.forEach((logo, i) => {
     logo.disabled = false;
     logo.addEventListener("click", () => select(i, true));
   });
-  work.querySelector(".logos").addEventListener("keydown", event => {
+  logoGroup.addEventListener("keydown", event => {
     if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
     event.preventDefault();
     const direction = event.key === "ArrowLeft" ? -1 : 1;
-    select(current + direction, true);
+    // After autoplay, the focused logo may differ from the selected client.
+    select(logos.indexOf(event.target) + direction, true);
     logos[current].focus();
   });
 
@@ -118,9 +124,10 @@
     playing = !reduced.matches;
     updateMotion();
   });
-  for (const event of ["focusin", "focusout", "pointerenter", "pointerleave"]) {
-    work.addEventListener(event, rotate);
-  }
+  projects.addEventListener("pointerenter", updateCountdown);
+  projects.addEventListener("pointerleave", updateCountdown);
+  logoGroup.addEventListener("focusin", updateCountdown);
+  logoGroup.addEventListener("focusout", updateCountdown);
   document.addEventListener("visibilitychange", updateMotion);
 
   projects.classList.add("carousel");
@@ -129,19 +136,18 @@
   motion.hidden = false;
   select(0);
   updateMotion();
-  // On phones the illustration comes first. Let the copy come into view before timing it.
-  const readable = 0.75;
+  // The controls and logos can be in view before the client description.
   const visibility = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (entry.target === research) researchVisible = entry.isIntersecting;
       if (entry.target === canvas) terrainVisible = entry.isIntersecting;
-      if (entry.target === projects) workVisible = entry.intersectionRatio >= readable;
+      if (entry.target === work) workVisible = entry.isIntersecting;
     }
     updateMotion();
-  }, { threshold: [0, readable] });
+  });
   visibility.observe(research);
   visibility.observe(canvas);
-  visibility.observe(projects);
+  visibility.observe(work);
 
   // Services move only on request, independently of the client slideshow.
   const services = document.querySelector("#services");
