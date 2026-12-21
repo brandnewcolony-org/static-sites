@@ -1,17 +1,4 @@
 (() => {
-  const clock = document.querySelector("time");
-  const london = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", timeZoneName: "short"
-  });
-  function showTime() {
-    const now = new Date();
-    clock.hidden = false;
-    clock.dateTime = now.toISOString();
-    clock.textContent = london.format(now);
-    setTimeout(showTime, 60000 - now.getTime() % 60000);
-  }
-  showTime();
-
   const canvas = document.querySelector(".landscape canvas");
   let animateTerrain;
   const work = document.querySelector("#work");
