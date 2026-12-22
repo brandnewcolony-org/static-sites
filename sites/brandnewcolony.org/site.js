@@ -161,6 +161,7 @@
   const cards = [...pages.children];
   const menu = services.querySelector(".service-index");
   const picker = services.querySelector("select");
+  const choice = services.querySelector(".service-choice");
   const counter = services.querySelector(".service-controls span");
   const [previous, next] = services.querySelectorAll(".service-controls button");
   const number = n => String(n).padStart(2, "0");
@@ -172,6 +173,7 @@
       card.setAttribute("aria-hidden", i !== active);
       menu.children[i].setAttribute("aria-pressed", i === active);
       menu.children[i].tabIndex = i === active ? 0 : -1;
+      choice.children[i].classList.toggle("selected", i === active);
     });
     picker.selectedIndex = active;
     counter.textContent = number(active + 1) + " / " + number(cards.length);
@@ -191,6 +193,9 @@
     button.addEventListener("click", () => showService(i));
     menu.append(button);
     picker.add(new Option(name));
+    const label = document.createElement("span");
+    label.textContent = name;
+    choice.append(label);
   });
 
   picker.addEventListener("change", () => showService(picker.selectedIndex));

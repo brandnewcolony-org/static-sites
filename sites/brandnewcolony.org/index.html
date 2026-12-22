@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI and cloud infrastructure consultancy | BRANDNEWCOLONY</title>
-  <meta name="description" content="UK consultants helping software teams use and evaluate AI coding agents, run open-weight models locally and manage cloud infrastructure.">
+  <title>AI, cloud and scientific computing consultancy | BRANDNEWCOLONY</title>
+  <meta name="description" content="UK consultants helping engineering teams evaluate AI coding agents, run private AI, modernise cloud platforms and build data pipelines and industrial software.">
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#ebe8e0">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="canonical" href="https://brandnewcolony.org/">
-  <meta property="og:title" content="AI and cloud infrastructure consultancy | BRANDNEWCOLONY">
-  <meta property="og:description" content="UK consultants helping software teams use and evaluate AI coding agents, run open-weight models locally and manage cloud infrastructure.">
+  <meta property="og:title" content="AI, cloud and scientific computing consultancy | BRANDNEWCOLONY">
+  <meta property="og:description" content="UK consultants helping engineering teams evaluate AI coding agents, run private AI, modernise cloud platforms and build data pipelines and industrial software.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://brandnewcolony.org/">
   <meta property="og:image" content="https://brandnewcolony.org/preview.png">
@@ -25,9 +25,9 @@
     document.documentElement.classList.add("starting");
     document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("starting"));
   </script>
-  <link rel="stylesheet" href="site.css?v=15">
-  <script defer src="site.js?v=7"></script>
-  <script defer src="service-plots.js?v=2"></script>
+  <link rel="stylesheet" href="site.css?v=16">
+  <script defer src="site.js?v=8"></script>
+  <script defer src="service-plots.js?v=3"></script>
   <script defer src="landscape.js?v=2"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
       <noscript><div class="sun"></div></noscript>
     </div>
     <div class="intro">
-      <h1>We help software teams use <span>AI coding agents,</span> <span>run open-weight models locally</span> and manage cloud infrastructure<span class="stop">.</span></h1>
+      <h1>We help engineering teams <span>adopt AI,</span> <span>modernise infrastructure</span> and solve difficult problems with data<span class="stop">.</span></h1>
       <div class="actions">
         <a class="contact" href="#contact">Get in touch
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 1v17M3 11l7 7 7-7"/></svg>
@@ -102,26 +102,31 @@
       <div class="service-index" role="group" aria-label="Choose a service"></div>
       <label class="service-picker">
         <span class="sr-only">Choose a service</span>
+        <span class="service-choice" aria-hidden="true"></span>
         <select></select>
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
       </label>
       <div class="service-display">
         <div class="service-pages">
           <article id="developer-experience">
-            <h3><span class="service-name mono">Developer experience</span> From issue to pull request<span class="stop">.</span></h3>
-            <p>We connect AI coding agents to your tools and pair with your developers to write tests, fix bugs and review changes. We turn past issues into repeatable evaluations so you can compare models and workflows on quality, speed and cost.</p>
+            <h3><span class="service-name mono">AI DevEx</span> Where do AI agents save time<span class="stop">?</span></h3>
+            <p>We connect AI coding agents to your tools and coach your developers as they fix bugs, write tests and modernise legacy code. We turn past issues into repeatable tests so you can see where agents help and where they add work for reviewers.</p>
           </article>
           <article id="ai-sovereignty">
-            <h3><span class="service-name mono">AI sovereignty</span> Where does your code go<span class="stop">?</span></h3>
-            <p>We deploy open-weight models on your own hardware and connect them to your development tools. You decide who can use them, when to update them and whether your code, prompts or data ever leave your network.</p>
+            <h3><span class="service-name mono">Private AI</span> Where does your code go<span class="stop">?</span></h3>
+            <p>We test open-weight models on your workload and compare accuracy, speed and cost per request. We deploy the model you choose on your own hardware. You decide who can use it and whether your code, prompts or data ever leave your network.</p>
           </article>
           <article id="infrastructure">
-            <h3><span class="service-name mono">Infrastructure</span> From bare metal to Kubernetes<span class="stop">.</span></h3>
-            <p>We migrate live systems and manage infrastructure with Terraform. That could mean a dedicated server at Hetzner or a Kubernetes cluster on AWS or Google Cloud.</p>
+            <h3><span class="service-name mono">Cloud &amp; platform engineering</span> From bare metal to Kubernetes<span class="stop">.</span></h3>
+            <p>We migrate live systems and build developer platforms with Terraform on AWS and Google Cloud. We set up logs, metrics and tracing to help you diagnose outages, and break down your cloud bill by workload to find savings.</p>
           </article>
           <article id="data-analytics">
-            <h3><span class="service-name mono">Data &amp; analytics</span> Two reports, two different numbers<span class="stop">.</span></h3>
-            <p>We trace discrepancies back to the source, whether that’s a missing record or a sale counted twice. We build and repair data pipelines, models and dashboards.</p>
+            <h3><span class="service-name mono">Data &amp; applied science</span> Is that spike real<span class="stop">?</span></h3>
+            <p>We build real-time data pipelines and use statistical models to tell a genuine change in behaviour from a fault in the data. Our experience spans property searches, transaction streams and particle collisions.</p>
+          </article>
+          <article id="scientific-computing">
+            <h3><span class="service-name mono">Scientific computing &amp; industrial software</span> Software for labs and factories<span class="stop">.</span></h3>
+            <p>We build software to collect sensor readings, monitor machinery and trace faults. Our team has built detector hardware, reconstructed particle tracks from raw signals and worked on electron beam technology.</p>
           </article>
         </div>
         <canvas class="service-plot" width="520" height="440" aria-hidden="true"></canvas>
@@ -135,6 +140,16 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
         </button>
       </div>
+    </section>
+
+    <section id="assessment" aria-labelledby="assessment-heading">
+      <h2 id="assessment-heading">AI engineering assessment<span class="stop">.</span></h2>
+      <p>We benchmark coding agents on past issues in your codebase. You get a comparison of accuracy, review time and cost per fix, plus a plan to tackle the bottlenecks we find.</p>
+      <!--email_off-->
+      <a class="contact" href="mailto:hello&#64;brandnewcolony.org?subject=AI%20engineering%20assessment">Request an assessment
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg>
+      </a>
+      <!--/email_off-->
     </section>
 
     <section id="about" aria-labelledby="about-heading">

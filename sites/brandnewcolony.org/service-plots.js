@@ -215,6 +215,31 @@ function initServicePlots(canvas) {
       }
     }
 
+    function instrument() {
+      // Look along three coaxial sensor rings, with the signal running
+      // through their centres. Only the nearer half of each rim is ribbed.
+      const tilt = .43;
+      const project = (x, y) => [x * cos(tilt) + y * sin(tilt), y * cos(tilt) - x * sin(tilt)];
+      const rim = (x, r, a) => project(x + .48 * r * cos(a), r * sin(a));
+      for (const x of [-160, 0, 160]) {
+        const radius = x ? 102 : 138;
+        const depth = x ? 12 : 19;
+        for (const r of [radius, radius - 7, radius - 27, radius - 32]) {
+          curve(t => rim(x - depth, r, tau * t), r === radius ? 2.3 : 1.4);
+        }
+        curve(t => rim(x + depth, radius, PI * (t - .5)), 2);
+        for (let i = 0; i < 48; i++) {
+          const a = tau * i / 48;
+          line(rim(x - depth, radius - 27, a), rim(x - depth, radius - 7, a), 1.4);
+          if (i <= 12 || i >= 36) line(rim(x - depth, radius, a), rim(x + depth, radius, a), 1.2, .75);
+        }
+      }
+
+      const trace = x => project(x, 54 * sin(x * PI / 36) * exp(-((x / 137) ** 2)));
+      signals.push([-2, -1, 0, 1].map(i => curve(t => trace((i + t) * 120), 2.5)));
+      for (const x of [-240, 240]) dot(trace(x), 4);
+    }
+
     // Keep the original looping DevEx graph as the shape the pen passes
     // through when moving between drawings without a shared model.
     function ribbon() {
@@ -233,6 +258,7 @@ function initServicePlots(canvas) {
       "ai-sovereignty": sovereignty,
       infrastructure,
       "data-analytics": dashboard,
+      "scientific-computing": instrument,
       ribbon
     };
     draw[id]();
