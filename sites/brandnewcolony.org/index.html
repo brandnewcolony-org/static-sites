@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI and cloud infrastructure consultancy | BRANDNEWCOLONY</title>
-  <meta name="description" content="UK consultants helping software teams adopt AI coding agents, evaluate models, run them on their own hardware and manage cloud infrastructure.">
+  <meta name="description" content="UK consultants helping software teams use and evaluate AI coding agents, run open-weight models locally and manage cloud infrastructure.">
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#ebe8e0">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="canonical" href="https://brandnewcolony.org/">
   <meta property="og:title" content="AI and cloud infrastructure consultancy | BRANDNEWCOLONY">
-  <meta property="og:description" content="UK consultants helping software teams adopt AI coding agents, evaluate models, run them on their own hardware and manage cloud infrastructure.">
+  <meta property="og:description" content="UK consultants helping software teams use and evaluate AI coding agents, run open-weight models locally and manage cloud infrastructure.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://brandnewcolony.org/">
   <meta property="og:image" content="https://brandnewcolony.org/preview.png">
@@ -25,9 +25,9 @@
     document.documentElement.classList.add("starting");
     document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("starting"));
   </script>
-  <link rel="stylesheet" href="site.css?v=14">
-  <script defer src="site.js?v=6"></script>
-  <script defer src="service-plots.js?v=1"></script>
+  <link rel="stylesheet" href="site.css?v=15">
+  <script defer src="site.js?v=7"></script>
+  <script defer src="service-plots.js?v=2"></script>
   <script defer src="landscape.js?v=2"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
       <noscript><div class="sun"></div></noscript>
     </div>
     <div class="intro">
-      <h1>We help software teams use AI&nbsp;coding agents, run models locally and manage cloud infrastructure<span class="stop">.</span></h1>
+      <h1>We help software teams use <span>AI coding agents,</span> <span>run open-weight models locally</span> and manage cloud infrastructure<span class="stop">.</span></h1>
       <div class="actions">
         <a class="contact" href="#contact">Get in touch
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 1v17M3 11l7 7 7-7"/></svg>
@@ -107,25 +107,13 @@
       </label>
       <div class="service-display">
         <div class="service-pages">
-          <article id="ai-upskilling">
-            <h3><span class="service-name mono">AI upskilling</span> Coding agents in practice<span class="stop">.</span></h3>
-            <p>We pair with your developers on a real task in your codebase. They learn to guide a coding agent through finding a bug, writing a test and reviewing the fix.</p>
-          </article>
           <article id="developer-experience">
-            <h3><span class="service-name mono">Developer experience</span> Faster releases, shorter outages<span class="stop">.</span></h3>
-            <p>We help teams ship features faster and cut <abbr title="Mean time to recovery">MTTR</abbr> with agentic workflows that turn tickets into tested changes, triage incidents and verify fixes.</p>
+            <h3><span class="service-name mono">Developer experience</span> From issue to pull request<span class="stop">.</span></h3>
+            <p>We connect AI coding agents to your tools and pair with your developers to write tests, fix bugs and review changes. We turn past issues into repeatable evaluations so you can compare models and workflows on quality, speed and cost.</p>
           </article>
-          <article id="ai-workflows">
-            <h3><span class="service-name mono">AI workflows &amp; harnesses</span> From issue to pull request<span class="stop">.</span></h3>
-            <p>We build agent harnesses that connect your issue tracker, repository and test suite. You decide what an agent can change and when it needs human approval.</p>
-          </article>
-          <article id="ai-evaluations">
-            <h3><span class="service-name mono">AI evaluations</span> Which model fits the job<span class="stop">?</span></h3>
-            <p>We build repeatable tests from real tasks and past mistakes. You can compare quality, cost and speed before changing a prompt or switching models.</p>
-          </article>
-          <article id="local-models">
-            <h3><span class="service-name mono">Local models</span> AI on your own hardware<span class="stop">.</span></h3>
-            <p>For teams that need data sovereignty, we deploy open-weight AI models and connect them to your development tools. Your code, prompts and data can stay on your network.</p>
+          <article id="ai-sovereignty">
+            <h3><span class="service-name mono">AI sovereignty</span> Where does your code go<span class="stop">?</span></h3>
+            <p>We deploy open-weight models on your own hardware and connect them to your development tools. You decide who can use them, when to update them and whether your code, prompts or data ever leave your network.</p>
           </article>
           <article id="infrastructure">
             <h3><span class="service-name mono">Infrastructure</span> From bare metal to Kubernetes<span class="stop">.</span></h3>
@@ -134,10 +122,6 @@
           <article id="data-analytics">
             <h3><span class="service-name mono">Data &amp; analytics</span> Two reports, two different numbers<span class="stop">.</span></h3>
             <p>We trace discrepancies back to the source, whether that’s a missing record or a sale counted twice. We build and repair data pipelines, models and dashboards.</p>
-          </article>
-          <article id="hardware-firmware">
-            <h3><span class="service-name mono">Hardware &amp; firmware</span> Where does the signal drop<span class="stop">?</span></h3>
-            <p>We trace faults across electronics, firmware and software. Our experience ranges from particle detectors to handheld museum guides.</p>
           </article>
         </div>
         <canvas class="service-plot" width="520" height="440" aria-hidden="true"></canvas>
@@ -158,7 +142,7 @@
       <div class="people">
         <p class="statement">We’re a UK-based consultancy of computer scientists, experimental particle physicists and mathematicians<span class="stop">.</span></p>
         <p>Our team has broad experience across academia and industry. We’ve been part of international collaborations that <a href="https://arxiv.org/abs/1503.07589">measured the mass of the Higgs boson</a> and carried out <a href="https://t2k-experiment.org/2015/11/koichiro-nishikawa-and-members-of-t2k-collaboration-awarded-breakthrough-prize/">award-winning research into neutrino flavour oscillations</a>.</p>
-        <p>We work with solo founders, startups and large organisations. Our favourite projects start with a question no one quite knows how to answer. We’re just as happy using modern AI tools to make legacy codebases easier to understand and safer to change.</p>
+        <p>We work with solo founders, startups and large organisations. Our favourite projects start with a question no one quite knows how to answer, and yet we’re just as happy using modern AI tools to untangle legacy code and make changes safer and faster to ship.</p>
       </div>
       <img class="collision" src="collision.svg" alt="" width="400" height="400">
       <div id="team">
@@ -172,7 +156,7 @@
               <h4>Alex Thorley</h4>
               <span class="mono">Founder <span class="network">LinkedIn <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></span></span>
             </a>
-            <p>As a postgraduate researcher at the University of Liverpool, Alex built detector hardware and analysis software for T2K. He’s designed cloud platforms for healthcare, museum audio guides, vehicle tracking and visual search.</p>
+            <p>As a postgraduate researcher at the University of Liverpool, Alex built detector hardware and analysis software for T2K. In industry, he has designed cloud platforms for healthcare, museum audio guides, vehicle tracking and visual search.</p>
           </li>
           <li>
             <a class="profile" href="https://www.linkedin.com/in/carloschavezbarajas/">

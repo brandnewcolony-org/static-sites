@@ -17,6 +17,9 @@
   const research = document.querySelector(".institutions");
   const researchMotion = document.querySelector("#research-motion");
   let researchVisible = false;
+  const servicePlot = document.querySelector(".service-plot");
+  let plot;
+  let plotVisible = false;
 
   function setupResearch() {
     // Keep a single static list for reduced motion and assistive technology.
@@ -73,6 +76,7 @@
 
   function updateMotion() {
     animateTerrain?.(playing && terrainVisible && !document.hidden);
+    plot?.setPlaying(playing && plotVisible && !document.hidden && !reduced.matches);
     research.classList.toggle("running", playing && researchVisible && !document.hidden);
     motion.classList.toggle("paused", !playing);
     for (const button of [motion, researchMotion]) {
@@ -142,12 +146,14 @@
       if (entry.target === research) researchVisible = entry.isIntersecting;
       if (entry.target === canvas) terrainVisible = entry.isIntersecting;
       if (entry.target === work) workVisible = entry.isIntersecting;
+      if (entry.target === servicePlot) plotVisible = entry.isIntersecting;
     }
     updateMotion();
   });
   visibility.observe(research);
   visibility.observe(canvas);
   visibility.observe(work);
+  visibility.observe(servicePlot);
 
   // Services move only on request, independently of the client slideshow.
   const services = document.querySelector("#services");
@@ -159,7 +165,6 @@
   const [previous, next] = services.querySelectorAll(".service-controls button");
   const number = n => String(n).padStart(2, "0");
   let active = 0;
-  let plot;
 
   function showService(position) {
     active = (position + cards.length) % cards.length;
@@ -170,7 +175,7 @@
     });
     picker.selectedIndex = active;
     counter.textContent = number(active + 1) + " / " + number(cards.length);
-    plot?.(cards[active].id, playing && !reduced.matches);
+    plot?.show(cards[active].id);
   }
 
   cards.forEach((card, i) => {
@@ -213,8 +218,9 @@
   // The index and text also work if the illustration script fails to load.
   document.addEventListener("DOMContentLoaded", () => {
     if (typeof initServicePlots !== "function") return;
-    plot = initServicePlots(services.querySelector(".service-plot"));
-    plot?.(cards[active].id, false);
+    plot = initServicePlots(servicePlot);
+    plot?.show(cards[active].id);
+    updateMotion();
   });
 
   // The carousel works even if the separate landscape script is slow or unavailable.

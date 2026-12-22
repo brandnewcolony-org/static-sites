@@ -77,12 +77,13 @@ img { display: block; width: 100%; height: auto; }
 }
 .intro { padding-block: min(2.2vw, 2.6vh) min(3.1vw, 5.3vh); gap: 2rem; }
 h1, .statement {
-  font-size: clamp(1.5rem, min(3.65vw, 5.1vw - 1.15rem), 6rem);
+  font-size: clamp(1.5rem, min(3.45vw, 4.8vw - 1.1rem), 6rem);
   line-height: 1.04;
   letter-spacing: -.052em;
   font-weight: 500;
 }
 h1 { text-wrap: balance; }
+h1 span:not(.stop) { display: inline-block; max-width: 100%; }
 .actions {
   flex-shrink: 0;
   display: flex;
@@ -227,7 +228,7 @@ article p, .people p:not(.statement) {
 
 /* Reserve the same space for every selection, including before the script loads. */
 :is(.starting, .has-services) #services {
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto auto;
   align-items: center;
 }
 :is(.starting, .has-services) .service-display {
@@ -243,9 +244,10 @@ article p, .people p:not(.statement) {
 :is(.starting, .has-services) .service-plot { display: block; width: 100%; aspect-ratio: 520 / 440; height: auto; }
 :is(.starting, .has-services) .service-index {
   grid-area: 2 / 1;
+  align-self: start;
   display: grid;
-  grid-auto-rows: minmax(44px, 3.2vw);
-  min-height: max(352px, 25.6vw);
+  grid-auto-rows: minmax(54px, 4.4vw);
+  min-height: max(216px, 17.6vw);
 }
 .service-index button {
   justify-content: flex-start;
@@ -292,6 +294,7 @@ article p, .people p:not(.statement) {
   stroke-width: 1.6;
 }
 @media (min-width: 1051px) {
+  :is(.starting, .has-services) #services h2 { align-self: end; }
   /* Leave room for the arrows, even with enlarged text. */
   :is(.starting, .has-services) .service-pages { padding-block: 4rem; }
 }
@@ -395,7 +398,7 @@ footer {
 }
 @media (max-width: 850px) {
   .intro { align-items: start; flex-direction: column; padding-block: 2rem; gap: 1.5rem; }
-  h1 { font-size: 5.1vw; }
+  h1 { font-size: 4.9vw; }
   .landscape { height: 46vw; }
   #work { grid-template-columns: 1fr auto; }
   #about { grid-template-columns: 62% 1fr; }
@@ -412,7 +415,7 @@ footer {
 @media (max-width: 620px) {
   :root { --margin: 5.5vw; --space: 2.65rem; }
   .mono { letter-spacing: .025em; }
-  h1 { font-size: 7.2vw; }
+  h1 { font-size: 6.8vw; }
   .landscape { height: clamp(56vw, 41svh, 81vw); }
   .logos { display: grid; grid-template-columns: 1fr 1fr; margin-top: .2rem; gap: .6rem; }
   .logos button { width: 100%; min-height: 4.4rem; }
